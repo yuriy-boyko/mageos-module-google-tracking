@@ -1,0 +1,346 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="mage_os" translate="label" sortOrder="500">
+            <label>Mage-OS</label>
+        </tab>
+        <section id="googletagmanager" translate="label" type="text" sortOrder="550" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Google Tag Manager</label>
+            <tab>mage_os</tab>
+            <resource>MageOS_GoogleTagManager::configuration</resource>
+            <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="tag_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Google Tag ID</label>
+                    <backend_model>MageOS\GoogleTagManager\Model\Config\Backend\ContainerId</backend_model>
+                    <comment><![CDATA[Register <a href="https://tagmanager.google.com" target='_blank'>here</a> and get the tag ID. E.g: GTM-XXXXXX]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="ga4_measurement_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>GA4 Measurement ID</label>
+                    <backend_model>MageOS\GoogleTagManager\Model\Config\Backend\MeasurementId</backend_model>
+                    <comment><![CDATA[Register <a href="https://analytics.google.com/analytics/web/?pagename=admin" target='_blank'>here</a> and get the tag Measurement ID inside data stream section. E.g: G-XXXXXXXXXX]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="brand_attribute" translate="label comment" type="text" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Brand Attribute</label>
+                    <comment><![CDATA[Product attribute code sent as <code>item_brand</code> in every event, e.g. <code>manufacturer</code>. Empty = no brand. For category/search listings set the attribute's <em>Used in Product Listing</em> to Yes, otherwise listings send no brand.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="affiliation" translate="label comment" type="text" sortOrder="36" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Affiliation</label>
+                    <comment><![CDATA[Sent as <code>affiliation</code> on every item (client and server side), e.g. your store name. Useful to tell several stores apart in one GA4 property. Empty = not sent.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="debug_logger" translate="label comment" type="select" sortOrder="38" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allow dataLayer Debug Logging</label>
+                    <comment><![CDATA[When Yes, open any storefront page with <code>?gtm_debug=1</code> to log every dataLayer push (events, consent commands) to the browser console in that browser; <code>?gtm_debug=0</code> switches it off. Other visitors see nothing. Turn off in production when not needed.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="gtm_script_url" translate="label comment" type="text" sortOrder="21" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Custom GTM Script URL</label>
+                    <comment><![CDATA[Optional. Load <code>gtm.js</code> from a first-party or server-side GTM domain instead of <code>https://www.googletagmanager.com</code>, e.g. <code>https://gtm.example.com</code>. Domain only: HTTPS, an optional port, no path; anything else is rejected on save. The host is added to the Content Security Policy automatically. See README, "Custom GTM script URL".]]></comment>
+                    <backend_model>MageOS\GoogleTagManager\Model\Config\Backend\GtmScriptUrl</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="excluded_customer_groups" translate="label comment" type="multiselect" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Don't Track Customer Groups</label>
+                    <comment><![CDATA[Visitors in these groups (e.g. staff, wholesale) get no GTM and no events, and their orders are not sent server-side. Ctrl/Cmd-click to deselect.]]></comment>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\CustomerGroups</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="max_transaction_value" translate="label comment" type="text" sortOrder="41" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Maximum Transaction Value</label>
+                    <comment><![CDATA[Orders with a grand total above this amount (base currency) are not tracked as purchases, client or server side, e.g. test orders. Empty or 0 = no maximum.]]></comment>
+                    <validate>validate-zero-or-greater validate-number</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="view_cart_on_minicart" translate="label comment" type="select" sortOrder="42" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>view_cart When the Minicart Opens</label>
+                    <comment><![CDATA[Also push <code>view_cart</code> every time the visitor opens Hyvä's cart drawer (the cart page always sends it).]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="category_depth" translate="label comment" type="select" sortOrder="43" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Category Depth</label>
+                    <comment><![CDATA[How many category levels are sent (<code>item_category</code> … <code>item_category5</code>), from the top level down.]]></comment>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\CategoryDepth</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="excluded_categories" translate="label comment" type="text" sortOrder="44" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Excluded Categories</label>
+                    <comment><![CDATA[Comma-separated category IDs never sent as item categories, e.g. "Sale" or "New" (the next level moves up). See Catalog > Categories for the IDs.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="custom_item_attributes" translate="label comment" type="textarea" sortOrder="45" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Custom Item Parameters</label>
+                    <comment><![CDATA[Up to five <code>parameter_name:attribute_code</code> pairs, one per line, e.g. <code>item_color:color</code>. Sent on every item, client and server side. Register them in GA4 as item-scoped custom dimensions. See README, "Custom item parameters".]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="exclude_zero_value" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Exclude Zero-value Orders</label>
+                    <comment><![CDATA[Orders with a grand total of 0 (100 % coupons, free samples) are not tracked as purchases: no client-side <code>purchase</code> event on the success page and no server-side <code>purchase_server</code>.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="consent" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Cookie Consent</label>
+                <comment><![CDATA[How the module knows that the visitor accepted tracking. GTM is loaded, and the server-side purchase uses the visitor's GA identifiers, only after consent. Works with Magento's own cookie (Hyvä's built-in banner, enabled by <em>General > Web > Default Cookie Settings > Cookie Restriction Mode</em>) or with any other banner via a cookie name and/or a browser event.]]></comment>
+                <field id="required" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Require Consent</label>
+                    <comment><![CDATA[No = GTM always loads and server-side events always use the visitor's identifiers. Only for stores where tracking needs no consent.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="cookie_name" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Consent Cookie Name</label>
+                    <comment><![CDATA[Cookie written by the banner when the visitor accepts. Default <code>user_allowed_save_cookie</code> (Magento / Hyvä banner, value <code>{"websiteId":1}</code>). Leave empty if the banner only fires a browser event; the server then cannot see consent and uses <em>When Consent Cannot Be Determined</em>.]]></comment>
+                    <depends>
+                        <field id="required">1</field>
+                    </depends>
+                </field>
+                <field id="granted_value" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Cookie Value Meaning "Accepted"</label>
+                    <comment><![CDATA[Optional text the cookie must contain, e.g. <code>statistics:true</code> for Cookiebot's <code>CookieConsent</code> cookie. Empty = automatic: a JSON map needs a truthy entry for the current website ID, a plain value must be 1, true, yes, granted, accepted or allow.]]></comment>
+                    <depends>
+                        <field id="required">1</field>
+                    </depends>
+                </field>
+                <field id="event_names" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Consent Event Names (fallback)</label>
+                    <comment><![CDATA[Comma-separated browser (window) events that mean "accepted", for banners that announce consent with an event. Default <code>user-allowed-save-cookie</code> (Hyvä's built-in banner). When the event fires, GTM loads on that page unless the consent cookie is present and says "declined". Event-only banners must fire the event on every page load.]]></comment>
+                    <depends>
+                        <field id="required">1</field>
+                    </depends>
+                </field>
+                <field id="consent_mode" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Google Consent Mode v2</label>
+                    <comment><![CDATA[<strong>Off</strong>: GTM loads only after consent, no consent signals (original behaviour). <strong>Basic</strong>: same, plus "denied" defaults before and "granted" signals after consent. <strong>Advanced</strong>: GTM loads at once with everything "denied" (Google sends cookieless pings and models declined visitors), "granted" after consent; check with your privacy adviser first. Details: README, section "Google Consent Mode v2".]]></comment>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\ConsentMode</source_model>
+                </field>
+                <field id="granted_signals" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Signals Granted on Consent</label>
+                    <comment><![CDATA[All four signals, or only <code>analytics_storage</code> (ads signals stay "denied", for stores without Google Ads). See README.]]></comment>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\GrantedSignals</source_model>
+                    <depends>
+                        <field id="consent_mode" separator=",">basic,advanced</field>
+                    </depends>
+                </field>
+                <field id="cmp_managed" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Banner Sends Consent Mode Signals</label>
+                    <comment><![CDATA[Yes if your banner (Cookiebot, OneTrust, Usercentrics, ...) sets Consent Mode itself: the module then sends no consent commands and only decides when GTM loads. See README.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="consent_mode" separator=",">basic,advanced</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="server_side" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Server-side Purchase Tracking (Measurement Protocol)</label>
+                <comment><![CDATA[Sends a second purchase event (<code>purchase_server</code> by default) from Magento to GA4 when an order is placed, independent of the browser. It is a <strong>comparison signal</strong> to see how many orders client-side tracking misses; it is not counted as revenue in standard GA4 reports. Requires cron.]]></comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="measurement_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Measurement ID</label>
+                    <comment><![CDATA[Leave empty to use the GA4 Measurement ID from the General group. Must belong to the same data stream as the API secret.]]></comment>
+                    <backend_model>MageOS\GoogleTagManager\Model\Config\Backend\MeasurementId</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="api_secret" translate="label comment" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>API Secret</label>
+                    <comment><![CDATA[Analytics > Admin > Data streams > your stream > Measurement Protocol API secrets > Create.]]></comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="event_name" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Event Name</label>
+                    <comment><![CDATA[Default: purchase_server. Letters, digits and underscores; must start with a letter. Do not use <code>purchase</code>, that is the client-side event.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="currency_basis" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Currency</label>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\CurrencyBasis</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="totals_tax" translate="label comment" type="select" sortOrder="55" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Tax in Totals</label>
+                    <comment><![CDATA[Only affects <code>value</code>. Including: the order grand total, like the client-side purchase event. Excluding: grand total minus tax. Item prices and shipping are always without tax and <code>tax</code> is always sent separately, exactly like the client-side purchase event.]]></comment>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\TaxBasis</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="item_id_mode" translate="label comment" type="select" sortOrder="56" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Item ID for Configurable Products</label>
+                    <comment><![CDATA[Which SKU is sent as <code>item_id</code> for configurable products. Applies to all events (client-side cart, checkout and purchase events and the server-side purchase and refunds), so one product is one GA4 item everywhere. Bundles always send the bundle's own SKU; other product types their own SKU. The variant options are sent as <code>item_variant</code> either way.]]></comment>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\ItemIdMode</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="unknown_consent" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>When Consent Cannot Be Determined</label>
+                    <comment><![CDATA[Admin-created orders and orders placed by payment-gateway callbacks have no visitor cookies. Orders from visitors who declined tracking cookies are never sent.]]></comment>
+                    <source_model>MageOS\GoogleTagManager\Model\Config\Source\UnknownConsentAction</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="include_admin_orders" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Track Admin-created Orders</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="excluded_statuses" translate="label" type="multiselect" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Exclude Order Statuses</label>
+                    <comment><![CDATA[The purchase of an order placed with one of these statuses (e.g. <code>pending_payment</code> of a redirect payment) is held (<em>Waiting</em>) and sent once the order reaches another status. If the order is canceled or closed while held, the purchase is closed as <em>Skipped</em> and never sent. Ctrl/Cmd-click to deselect.]]></comment>
+                    <source_model>Magento\Sales\Model\Config\Source\Order\Status</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="skip_client_purchase_when_held" translate="label comment" type="select" sortOrder="91" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Skip Client-side purchase for Excluded Statuses</label>
+                    <comment><![CDATA[Yes = no client-side <code>purchase</code> on the success page while the order still has one of the <em>Exclude Order Statuses</em> (e.g. an unpaid redirect payment). That purchase is <strong>not</strong> sent later from the browser: only <code>purchase_server</code> records the order once it is paid, and <code>purchase_server</code> is a comparison signal, not revenue. No (default) = the success page always sends <code>purchase</code>.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="excluded_payment_methods" translate="label" type="multiselect" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Exclude Payment Methods</label>
+                    <source_model>Magento\Payment\Model\Config\Source\Allmethods</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="track_refunds" translate="label comment" type="select" sortOrder="102" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Track Refunds</label>
+                    <comment><![CDATA[Sends one event per credit memo (refunded value and items), only for orders whose purchase was sent server-side.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="refund_event_name" translate="label comment" type="text" sortOrder="103" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Refund Event Name</label>
+                    <comment><![CDATA[Default: refund_server. A comparison signal like purchase_server, not GA4's standard refund.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="track_refunds">1</field>
+                    </depends>
+                </field>
+                <field id="track_cancellations" translate="label comment" type="select" sortOrder="104" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Track Cancellations</label>
+                    <comment><![CDATA[Sends one event with the order total when an order is cancelled, only for orders whose purchase was sent server-side.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="cancel_event_name" translate="label comment" type="text" sortOrder="105" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cancellation Event Name</label>
+                    <comment><![CDATA[Default: cancel_server.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                        <field id="track_cancellations">1</field>
+                    </depends>
+                </field>
+                <field id="max_attempts" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Maximum Send Attempts</label>
+                    <comment><![CDATA[Failed sends are retried with growing delays (1 min, 2, 4, ... up to 6 h) until this limit.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="debug" translate="label comment" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Debug Mode</label>
+                    <comment><![CDATA[Sends to Google's validation endpoint instead and logs the result in var/log. <strong>Nothing is recorded in GA4 while this is on</strong> and queued orders are closed as sent. Turn off after testing.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="debug_view" translate="label comment" type="select" sortOrder="125" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show in GA4 DebugView</label>
+                    <comment><![CDATA[Adds <code>debug_mode</code> so server-side events appear in Analytics > Admin > DebugView. Unlike Debug Mode, events are really sent and recorded. Turn off after testing.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="max_hold_days" translate="label comment" type="text" sortOrder="125" showInDefault="1" canRestore="1">
+                    <label>Maximum Hold (days)</label>
+                    <comment><![CDATA[A purchase held for an excluded order status longer than this is closed as <em>Expired</em> by the daily cleanup (the order never left the excluded status). It can still be sent with the order grid's re-send action. 0 = hold without limit.]]></comment>
+                    <validate>validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="130" showInDefault="1" canRestore="1">
+                    <label>Keep Sent/Skipped Rows (days)</label>
+                    <comment><![CDATA[Older sent and skipped rows are deleted daily. Failed and expired rows are always kept. 0 = keep forever.]]></comment>
+                    <validate>validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="export" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Configuration Export</label>
+                <field id="export_button" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label></label>
+                    <button_label>Export JSON file for GoogleTagManager generating tags, triggers and variables</button_label>
+                    <button_url>gtm/export</button_url>
+                    <frontend_model>MageOS\GoogleTagManager\Block\Adminhtml\System\Config\Button</frontend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

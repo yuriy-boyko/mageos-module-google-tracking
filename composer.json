@@ -1,0 +1,22 @@
+{
+    "name": "mage-os/module-google-tag-manager",
+    "description": "Google Tag Manager integration module",
+    "type": "magento2-module",
+    "require": {
+        "php": "~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "*",
+        "liquid/liquid": "^1.4.40",
+        "hyva-themes/magento2-theme-module": "*"
+    },
+    "license": [
+        "GNU General Public License (GPL)"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageOS\\GoogleTagManager\\": ""
+        }
+    }
+}

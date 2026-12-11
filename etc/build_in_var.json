@@ -1,0 +1,22 @@
+[
+  {
+    "type": "PAGE_URL",
+    "name": "Page URL"
+  },
+  {
+    "type": "PAGE_HOSTNAME",
+    "name": "Page Hostname"
+  },
+  {
+    "type": "PAGE_PATH",
+    "name": "Page Path"
+  },
+  {
+    "type": "REFERRER",
+    "name": "Referrer"
+  },
+  {
+    "type": "EVENT",
+    "name": "Event"
+  }
+]

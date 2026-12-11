@@ -1,0 +1,530 @@
+[
+  {
+    "variableId": "269",
+    "name": "GA4-Event",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ga4_event"
+      }
+    ],
+    "fingerprint": "1656036857087",
+    "formatValue": {}
+  },
+  {
+    "variableId": "270",
+    "name": "GA4-Ecommerce-Items",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.items"
+      }
+    ],
+    "fingerprint": "1656036937739",
+    "formatValue": {}
+  },
+  {
+    "variableId": "271",
+    "name": "GA4-Ecommerce-Discount",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.discount"
+      }
+    ],
+    "fingerprint": "1656036989203",
+    "formatValue": {}
+  },
+  {
+    "variableId": "272",
+    "name": "GA4-Ecommerce-Coupon",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.coupon"
+      }
+    ],
+    "fingerprint": "1656037016301",
+    "formatValue": {}
+  },
+  {
+    "variableId": "273",
+    "name": "GA4-Ecommerce-Currency",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.currency"
+      }
+    ],
+    "fingerprint": "1656037042662",
+    "formatValue": {}
+  },
+  {
+    "variableId": "274",
+    "name": "GA4-Ecommerce-Shipping",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.shipping"
+      }
+    ],
+    "fingerprint": "1656037086909",
+    "formatValue": {}
+  },
+  {
+    "variableId": "275",
+    "name": "GA4-Ecommerce-Tax",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.tax"
+      }
+    ],
+    "fingerprint": "1656037116560",
+    "formatValue": {}
+  },
+  {
+    "variableId": "276",
+    "name": "GA4-Ecommerce-TransactionID",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.transaction_id"
+      }
+    ],
+    "fingerprint": "1656037143680",
+    "formatValue": {}
+  },
+  {
+    "variableId": "277",
+    "name": "GA4-Ecommerce-Value",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.value"
+      }
+    ],
+    "fingerprint": "1656037166450",
+    "formatValue": {}
+  },
+  {
+    "variableId": "278",
+    "name": "GA4-Ecommerce-ItemsViewCart",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.itemsviewcart"
+      }
+    ],
+    "fingerprint": "1656037166450",
+    "formatValue": {}
+  },
+  {
+    "variableId": "279",
+    "name": "GA4-Ecommerce-ItemsViewItem",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.itemsviewitem"
+      }
+    ],
+    "fingerprint": "1656037166450",
+    "formatValue": {}
+  },
+  {
+    "variableId": "280",
+    "name": "GA4-Ecommerce-Method",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.method"
+      }
+    ],
+    "fingerprint": "1656037166450",
+    "formatValue": {}
+  },
+  {
+    "variableId": "281",
+    "name": "GA4-Ecommerce-SearchTerm",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "search_term"
+      }
+    ],
+    "fingerprint": "1656037166450",
+    "formatValue": {}
+  },
+  {
+    "variableId": "282",
+    "name": "GA4-Ecommerce-ItemListId",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.item_list_id"
+      }
+    ],
+    "fingerprint": "1761004800000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "283",
+    "name": "GA4-Ecommerce-ItemListName",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.item_list_name"
+      }
+    ],
+    "fingerprint": "1761004800000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "284",
+    "name": "GA4-Ecommerce-PromotionId",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.promotion_id"
+      }
+    ],
+    "fingerprint": "1761004800000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "285",
+    "name": "GA4-Ecommerce-PromotionName",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.promotion_name"
+      }
+    ],
+    "fingerprint": "1761004800000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "286",
+    "name": "GA4-Ecommerce-CreativeName",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.creative_name"
+      }
+    ],
+    "fingerprint": "1761004800000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "287",
+    "name": "GA4-Ecommerce-CreativeSlot",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "ecommerce.creative_slot"
+      }
+    ],
+    "fingerprint": "1761004800000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "288",
+    "name": "GA4-PageType",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "page_type"
+      }
+    ],
+    "fingerprint": "1761091200000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "289",
+    "name": "GA4-CustomerGroup",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "customer_group"
+      }
+    ],
+    "fingerprint": "1761091200000",
+    "formatValue": {}
+  },
+  {
+    "variableId": "290",
+    "name": "GA4-LoggedIn",
+    "type": "v",
+    "parameter": [
+      {
+        "type": "INTEGER",
+        "key": "dataLayerVersion",
+        "value": "2"
+      },
+      {
+        "type": "BOOLEAN",
+        "key": "setDefaultValue",
+        "value": "false"
+      },
+      {
+        "type": "TEMPLATE",
+        "key": "name",
+        "value": "logged_in"
+      }
+    ],
+    "fingerprint": "1761091200000",
+    "formatValue": {}
+  }
+]

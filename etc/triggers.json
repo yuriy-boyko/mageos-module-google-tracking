@@ -1,0 +1,468 @@
+[
+  {
+    "triggerId": "11",
+    "name": "Purchase",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037708819",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "purchase"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "13",
+    "name": "All Pages",
+    "type": "PAGEVIEW",
+    "fingerprint": "1633418601113"
+  },
+  {
+    "triggerId": "278",
+    "name": "Category",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037291597",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "view_item_list"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "280",
+    "name": "Product",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037390224",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "view_item"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "282",
+    "name": "Add To Cart",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037488669",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "add_to_cart"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "284",
+    "name": "Remove From Cart",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037573969",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "remove_from_cart"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "283",
+    "name": "Update Cart",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037573962",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "update_cart"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "286",
+    "name": "Begin Checkout",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676391",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "begin_checkout"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "239",
+    "name": "View Cart",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "view_cart"
+          }
+        ]
+      }
+    ],
+    "fingerprint": "1656037676391"
+  },
+  {
+    "triggerId": "288",
+    "name": "Add Shipping Info",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676391",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "add_shipping_info"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "289",
+    "name": "Add Payment Info",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676391",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "add_payment_info"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "290",
+    "name": "Add To Wishlist",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676391",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "add_to_wishlist"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "294",
+    "name": "Remove From Wishlist",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676390",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "remove_from_wishlist"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "291",
+    "name": "Login",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676391",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "login"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "292",
+    "name": "Sign Up",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676391",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "sign_up"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "273",
+    "name": "Log out",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676291",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "logout"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "293",
+    "name": "Search",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1656037676391",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "search"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "295",
+    "name": "Select Item",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1761004800000",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "select_item"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "296",
+    "name": "View Promotion",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1761004800000",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "view_promotion"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "297",
+    "name": "Select Promotion",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1761004800000",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "select_promotion"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "triggerId": "298",
+    "name": "Add To Compare",
+    "type": "CUSTOM_EVENT",
+    "fingerprint": "1761091200000",
+    "customEventFilter": [
+      {
+        "type": "EQUALS",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "arg0",
+            "value": "\{\{_event\}\}"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "arg1",
+            "value": "add_to_compare"
+          }
+        ]
+      }
+    ]
+  }
+]
